@@ -30,6 +30,6 @@ Here are all the important files and folders in the code base, split up by contr
 - `scripts/`: One-off scripts and admin tools for managing the application. In particular, `yarn typesense-admin` and `yarn firebase-admin` are cli tools for typesense- and firebase-related things.
 - `tests/`: Integration and system tests for the application, primarily integration tests. Integration tests run in a browser-like environment against a local Typesense server and emulated Firebase services. Start the emulated services with `yarn compose up` and run the tests with `yarn test:integration`
 
-### Data Science
+# Data Science
 
 - `analysis/`: Notebooks and scripts related to legislative process visualizations and history parsing.
