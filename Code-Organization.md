@@ -1,6 +1,6 @@
 Here are all the important files and folders in the code base, split up by contributor role. You generally shouldn't have to worry about folders outside your role.
 
-### Frontend
+# Frontend
 
 - `.storybook/`: Configuration for storybook
 - `components/`: The main source code directory for the frontend. It contains all the UI components, as well as hooks and state management for accessing the database and backend API. Feature and support directories should use `camelCase` naming, while component directories should use `TitleCase`.
@@ -10,7 +10,7 @@ Here are all the important files and folders in the code base, split up by contr
 - `stories`: Contains [Storybook stories](https://storybook.js.org/docs/react/writing-stories/introduction) for our components. Folders are organized by feature/area of the site.
 - `styles`: Contains global styles for the site. Generally styles should be placed in CSS modules next to the component that uses them, or using `styled-components`.
 
-### Backend
+# Backend
 
 - `functions/`: The main source code directory for the Firebase functions that make up our backend. Folders are organized by feature/resource type. Types are partially duplicated in the `components/db` module.
   - `malegislature.ts`: Request methods for accessing the MA Legislature API.
@@ -23,7 +23,7 @@ Here are all the important files and folders in the code base, split up by contr
   - `testimony/search.ts`, `bill/search.ts`: Resource-specific schemas and syncing logic for Typesense.
 - `infra/`: Configures Kubernetes resources, currently just the Typesense servers.
 
-### Operations
+# Operations
 
 - `.github/`: Configuration for Github Actions workflows
 - `.vscode/`: Configuration for shared VSCode settings
