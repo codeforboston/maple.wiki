@@ -1,6 +1,6 @@
-# Cookin' Up Tasty Features
+Cookin' Up Tasty Features
 
-## Creating a New Page
+# Creating a New Page
 
 Take a look at the `pages/bills.tsx` page:
 
