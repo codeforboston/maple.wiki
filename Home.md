@@ -1,1 +1,1 @@
-Welcome to the maple wiki!
+Welcome to the maple wiki! Check the sidebar.
