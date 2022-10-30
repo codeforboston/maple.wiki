@@ -1,4 +1,4 @@
-# Kubernetes Notes
+# Setup
 
 These steps require the `kubectl`, `helm`, `gcloud`, and `git secret` tools and a unix environment. First, authenticated with gcloud and select the project you want to deploy to:
 
