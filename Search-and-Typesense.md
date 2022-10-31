@@ -1,5 +1,7 @@
 Our [bill search page][bill search] is built on [Typesense]. We use [a cloud function][be bill search] to sync the bills collection from firestore to typesense. On the frontend we use [React InstantSearch Hooks][react bill search] for the pre-built integration with typesense and [customize the UI][fe bill search].
 
+See [[Production Environments|Production-Environments]] for information on deploying.
+
 # Design
 
 - Run our own instance of Typesense in the cloud using Kubernetes.
