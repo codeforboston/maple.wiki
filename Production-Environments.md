@@ -2,6 +2,8 @@
 
 The site runs on Firebase and Kubernetes and is deployed using Github Actions. It uses several external services as well. The dev site is deployed automatically whenever we push to the `main` branch. The prod site is deployed whenever we push to the `prod` branch. Deployments should "just work" but if the site isn't updating, check the status of the deployment action. Kubernetes is currently deployed manually. See [more details here](./Kubernetes.md)
 
+Each environment has its own Firebase project and Kubernetes cluster. In this way, resources and environments are isolated.
+
 - Development Environment
   - [Frontend Deployment Workflow](https://github.com/codeforboston/maple/actions/workflows/deploy-frontend-dev.yml)
   - [Backend Deployment Workflow](https://github.com/codeforboston/maple/actions/workflows/deploy-backend-dev.yml)
@@ -12,14 +14,15 @@ The site runs on Firebase and Kubernetes and is deployed using Github Actions. I
 
 ## Firebase
 
-Firebase services are deployed automatically using Github Actions. To deploy manually, run `yarn deploy:backend:dev` or `yarn deploy:backend:prod`
+Firebase services are deployed automatically using Github Actions. To deploy manually, run `yarn deploy:backend:dev` or `yarn deploy:backend:prod`.
 
-### Environment Configuration
+### Deploy to a new project
 
-Follow these steps before deploying to a new environment:
+You can specify the project to deploy to by passing the `--project` flag to `firebase deploy`. Follow these steps before deploying to a new environment:
 
 1. Enable CORS access for storage bucket with `yarn enable-cors-$environment` from the functions directory.
 2. Configure the Typesense api key. Copy it from the Kubernetes secret and set it in Firebase with `yarn firebase functions:secrets:set TYPESENSE_API_KEY`
+3. Configure the Typesense URL. Add a `.env.$PROJECT_ID` file in the functions directory, [as done for prod][functions env]
 
 ## One-offs
 
@@ -74,3 +77,6 @@ gcloud --project digital-testimony-dev pubsub topics publish checkSearchIndexVer
 ```sh
 yarn typesense-admin -e dev create-search-key
 ```
+
+
+[functions env]: https://github.com/alexjball/maple/blob/main/functions/.env.digital-testimony-prod#L1
