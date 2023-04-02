@@ -1,5 +1,5 @@
 Welcome to the Maple docs!
-See further information on our codebase and how to contribute in our sub-pages ------------------->
+See further information on our codebase and how to contribute in our sub-pages --------->
 Maple is built on these technologies:
 
 - Typescript for the application and Python for data analysis
