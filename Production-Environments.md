@@ -18,11 +18,40 @@ Firebase services are deployed automatically using Github Actions. To deploy man
 
 ### Deploy to a new project
 
-You can specify the project to deploy to by passing the `--project` flag to `firebase deploy`. Follow these steps before deploying to a new environment:
+You can specify the project to deploy to by passing the `--project` flag to `firebase deploy`. Follow these steps before deploying to a new firebase environmet, without setting up typesense:
 
-1. Enable CORS access for storage bucket with `yarn enable-cors-$environment` from the functions directory.
-2. Configure the Typesense api key. Copy it from the Kubernetes secret and set it in Firebase with `yarn firebase functions:secrets:set TYPESENSE_API_KEY`
-3. Configure the Typesense URL. Add a `.env.$PROJECT_ID` file in the functions directory, [as done for prod][functions env]
+1. Create a new firebase project through the firebase console.
+2. Create a `.env.PROJECT_NAME` file in `functions` folder with this content, to clear out the value:
+
+```
+TYPESENSE_API_KEY=
+```
+
+3. Create a dummy typesense key so you can deploy the functions: 
+
+```bash
+# From the repo root
+yarn firebase --project=PROJECT_NAME functions:secrets:set TYPESENSE_API_KEY
+# Enter some gibrish
+```
+
+4. Deploy the backend by adapting the `deploy:dev` script in `package.json`:
+
+```bash
+# From the repo root
+yarn firebase --project=PROJECT_NAME deploy --only firestore,functions,storage
+```
+
+5. Enable CORS access for your bucket:
+
+```bash
+cd functions
+gsutil cors set cors.json gs://PROJECT_NAME.appspot.com
+```
+
+6. Configure your frontend to use your new environment by [updating the `devConfig` to use the firebase config](https://github.com/codeforboston/maple/blob/de0366e13ef86c42b005fc959fcc594147e6efcb/components/firebase.ts#L19) from the firebase console project settings, or specify it in the `NEXT_PUBLIC_FIREBASE_CONFIG` env variable.
+
+To deploy 
 
 ## One-offs
 
