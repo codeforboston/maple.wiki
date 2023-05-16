@@ -50,8 +50,7 @@ gsutil cors set cors.json gs://PROJECT_NAME.appspot.com
 ```
 
 6. Configure your frontend to use your new environment by [updating the `devConfig` to use the firebase config](https://github.com/codeforboston/maple/blob/de0366e13ef86c42b005fc959fcc594147e6efcb/components/firebase.ts#L19) from the firebase console project settings, or specify it in the `NEXT_PUBLIC_FIREBASE_CONFIG` env variable.
-
-To deploy 
+ 
 
 ## One-offs
 
