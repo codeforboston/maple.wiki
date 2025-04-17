@@ -19,7 +19,7 @@ Instructions
 2. Find a hearing that has a video within the last 8 days. In this example we’ll use `hearing-5091`.   
 3. Modify `functions/src/events/scrapeEvents.ts` to create a local testing state  
    1. Hardcode `const EventId = 5091` into the beginning of `getEvent`  
-   2. Change the webhook endpoint in the assembly api call to the ngrok endpoint: `https://put-your-ngrok-tunnel-id-here.ngrok-free.app/demo-dtp/us-central1/scrapeHearings-0`   
+   2. Change the webhook endpoint in the assembly api call to the ngrok endpoint: `https://put-your-ngrok-tunnel-id-here.ngrok-free.app/demo-dtp/us-central1/transcription`   
 4. Run the firebase admin console on the dev project with `yarn firebase-admin -e dev console`   
    1. From inside the the admin repl run the following command with the id of your hearing (using 5091 in this example):  
       1. `const resp = await db.collection("events").doc("hearing-5091").get()`  
