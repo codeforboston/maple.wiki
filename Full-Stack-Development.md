@@ -58,6 +58,7 @@ yarn dev:up
 - **Purpose:** One-time run that populates Typesense collections for bills, hearings, and testimonies.
 - **Details:** 
   - Runs the backfill script (`yarn dev:backfill`) after both Firebase and Typesense are healthy.
+    - This calls pub/sub function [`checkSearchIndexVersion`](https://github.com/codeforboston/maple/wiki/Search-and-Typesense#implementation), which will compare the schema on the dev/local environment, based on env variables and update them if necessary
   - Reads from the local Firestore emulator and writes to the local Typesense instance.
   - Ensures your search collections are populated with realistic data for development and testing.
 
