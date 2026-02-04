@@ -12,8 +12,8 @@ See [[Production Environments|Production-Environments]] for information on deplo
 
 There are 3 types of cloud functions:
 
-- `checkSearchIndexVersion`: This runs after each deployment. For each collection, an alias is created with a hash of its schema. This alias is used to compare different versions of the schemas in Typesense. If they differ, it triggers a schema upgrade with `scheduleUpgradeIfNeeded` under `functions/src/search/SearchIndexer.ts`. It is triggered using a Pub/Sub topic that we publish to from our Github Actions deployment workflow.
-- `upgrade(Bill)SearchIndex`: This upgrades the search index schema for a single collection, such as `bills` or `testimony` by checking for a document creation at `/search/upgrade-(alias)`, similar to scraper batches. It bulk-upserts all documents from the Firestore collection into the new Typesense collection, then updates the alias to point to the new Typesense collection.
+- `checkSearchIndexVersion`: This runs after each deployment. For each collection, a collection name is created with its alias (bills/hearing/testimony) and the hash of its schema. This collection name is used to compare different versions of the schemas in Typesense. If they differ, it triggers a schema upgrade with `scheduleUpgradeIfNeeded` under `functions/src/search/SearchIndexer.ts`. It is triggered using a Pub/Sub topic that we publish to from our Github Actions deployment workflow.
+- `upgrade(Bill)SearchIndex`: This upgrades the search index schema for a single collection, such as `bills` or `testimony` by checking for a document creation at `/search/upgrade-(bills)`, similar to scraper batches. It bulk-upserts all documents from the Firestore collection into the new Typesense collection, then updates the alias collection name to point to the new Typesense collection.
 - `sync(Bill)ToSearchIndex`: This upserts or deletes an individual document into the current Typesense collection and is triggered on writes to the Firestore collection. It only upserts the document if the indexed fields change.
 
 
